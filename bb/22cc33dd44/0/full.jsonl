@@ -1,0 +1,4 @@
+{"id":"msg_oc1","role":"user","parts":[{"type":"text","text":"Update README to add feature X description."}]}
+{"id":"msg_oc2","role":"assistant","parts":[{"type":"text","text":"I'll update the README with feature X details."}]}
+{"id":"msg_oc3","role":"assistant","parts":[{"type":"tool-invocation","toolInvocation":{"toolCallId":"tc1","toolName":"Write","state":"result","result":"File written."}}]}
+{"id":"msg_oc4","role":"assistant","parts":[{"type":"text","text":"Done! README updated with feature X description."}]}

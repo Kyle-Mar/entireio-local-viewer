@@ -1,0 +1,5 @@
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"Create initial README file for the project."}]}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"I'll create a README.md file for you."}]},"usage":{"input_tokens":50,"output_tokens":20}}
+{"type":"tool_use","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01","name":"Write","input":{"filePath":"README.md","content":"# Test repo\n"}}]}}
+{"type":"tool_result","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01","content":"File written successfully."}]}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Done! I've created README.md with the initial content."}]},"usage":{"input_tokens":100,"output_tokens":15}}

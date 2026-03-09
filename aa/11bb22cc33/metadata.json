@@ -1,0 +1,8 @@
+{
+  "checkpoint_id": "aa11bb22cc33",
+  "files_touched": ["README.md"],
+  "token_usage": {"input": 1200, "output": 350},
+  "sessions": [
+    {"index": 0, "session_id": "ses_test001", "agent": "claude-code", "strategy": "direct"}
+  ]
+}
