@@ -1,0 +1,26 @@
+https://github.com/entireio/cli
+このツールのローカルビューアを作りたいです。元々のサービスはオンライン版ですが、オンライン版は権限が色々と必要なので、それはちょっと不便です。
+
+まず最初にこのCLIツールの仕様を把握してください。概要としては、Codingツールの履歴を取得して特定のブランチ（entier/checkpoints/v1）にpushし、そのハッシュをmainブランチのgit commitのフックで記録しておく感じのようです。
+
+オンラインビューアでは、選択したブランチのそれぞれのコミットに対してそのコミットに紐付く形でコーディングツールの履歴を表示できるような感じにしているようです。
+
+ローカルビューアの設計をしてください。どうやって情報を表示するかにフォーカスして。
+
+それが終わったらローカルサーバを立ち上げて表示できるような簡易版を設計してください。
+
+---
+
+進めてください
+
+---
+
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
+
+---
+
+良さそうですね。Gitの差分も表示できるようにしてほしいです。また、7fb7cdf についてTranscriptがrawのままで可読性が低いですおそらく変換が機能していないのでは？直してください。さらに、token usageが非表示です。そもそも集計できていないならそれはCLIツール側の問題なのでスルーで良いですが、そうでなければ実装の問題なので直して。あとcheckoutをリポジトリ内でやっていると、その間にentireがログを追加できないっぽい可能性があるので、/tmp以下にgit bareをコピーするなど影響が出ないように考慮して。最後にe2eテストを実装して。
+
+---
+
+Continue if you have next steps, or stop and ask for clarification if you are unsure how to proceed.
