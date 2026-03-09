@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entire Local Viewer</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <span class="logo">entire</span>
+      <span class="logo-sub">local viewer</span>
+    </div>
+    <div class="header-center">
+      <label for="branch-select">Branch:</label>
+      <select id="branch-select"></select>
+    </div>
+    <div class="header-right">
+      <span id="repo-path" class="repo-path"></span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- Pane 1: Commit list -->
+    <section class="pane pane-commits" id="pane-commits">
+      <div class="pane-header">Commits</div>
+      <div class="commit-list" id="commit-list">
+        <div class="loading">Loading...</div>
+      </div>
+    </section>
+
+    <!-- Pane 2: Session detail -->
+    <section class="pane pane-session" id="pane-session">
+      <div class="pane-header">Session Detail</div>
+      <div class="session-detail" id="session-detail">
+        <div class="empty-state">Select a commit with an AI session</div>
+      </div>
+    </section>
+
+    <!-- Pane 3: Transcript / Diff -->
+    <section class="pane pane-transcript" id="pane-transcript">
+      <div class="pane-header">
+        <div class="view-tabs">
+          <button class="view-tab active" id="tab-transcript">Transcript</button>
+          <button class="view-tab" id="tab-diff">Diff</button>
+        </div>
+        <div class="session-tabs" id="session-tabs"></div>
+      </div>
+      <div class="transcript" id="transcript">
+        <div class="empty-state">Select a session to view the transcript</div>
+      </div>
+      <div class="diff-view" id="diff-view" style="display:none">
+        <div class="empty-state">Select a commit to view the diff</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
