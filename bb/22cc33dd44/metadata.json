@@ -1,8 +1,8 @@
 {
   "checkpoint_id": "bb22cc33dd44",
   "files_touched": ["README.md"],
-  "token_usage": {"input": 800, "output": 200},
+  "token_usage": {"input_tokens": 800, "output_tokens": 200, "api_call_count": 1},
   "sessions": [
-    {"index": 0, "session_id": "ses_test002", "agent": "opencode", "strategy": "direct"}
+    {"metadata": "/bb/22cc33dd44/0/metadata.json", "transcript": "/bb/22cc33dd44/0/full.jsonl", "prompt": "/bb/22cc33dd44/0/prompt.txt", "content_hash": ""}
   ]
 }
