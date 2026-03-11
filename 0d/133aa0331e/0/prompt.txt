@@ -1,0 +1,13 @@
+READMEを英語にして。日本語版についてはREADME.jp.mdにしてREADMEからリンクするようにして
+
+---
+
+@docs/screen1.png これも埋め込んで
+
+---
+
+MIT LicenseのLICENSEファイルも置いて
+
+---
+
+2026です
