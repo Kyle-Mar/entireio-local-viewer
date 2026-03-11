@@ -1,0 +1,58 @@
+@スクリーンショット 2026-03-12 0.14.30.png これ見てみて。スクショです。なんかdiffのレイアウト壊れているよ
+
+---
+
+何も変わってなさそうです
+
+---
+
+サーバはこっちで起動します
+
+---
+
+go run main.goでOK？
+
+---
+
+ダメですね。変わってない。
+
+---
+
+localhost:8080にアクセスしてみて。最新になっている？
+
+---
+
+localhost:8080にアクセスしてみて。最新になっている？
+
+---
+
+Disable Cacheにしたけどダメですね
+
+---
+
+@スクリーンショット 2026-03-12 1.26.24.png ダメポ。むしろ色消えて悪くなった。
+
+---
+
+@スクリーンショット 2026-03-12 1.28.35.png ダメです。transcriiptのほうはうまくいっているので、それと同じ仕組みにするのはできないの？
+
+---
+
+y
+
+---
+
+素晴らしい！折りたたみして。
+
+---
+
+あーそうじゃなくてTranscriptの方と同じように、Click to ecpandが欲しい
+
+---
+
+Click to Expandが反応しないです。
+
+---
+
+Uncaught TypeError: Cannot read properties of null (reading 'classList')
+    at HTMLDivElement.<anonymous> (app.js:423:18)
