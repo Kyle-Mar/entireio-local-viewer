@@ -1,37 +1,43 @@
 # entireio-local
 
-[entire.io](https://entire.io) のセッション履歴をローカルで閲覧するためのビューアです。
+[日本語版 README はこちら](README.ja.md)
 
-> **Note:** このプロジェクトは entire.io とは無関係の個人が作成した非公認のツールです。entire.io の公式プロダクトではありません。
+A local viewer for browsing [entire.io](https://entire.io) session history.
 
-## 概要
+> **Note:** This is an unofficial tool created by an individual unaffiliated with entire.io. It is not an official entire.io product.
 
-entire.io のオンライン版では GitHub 連携が必須ですが、AI セッションの履歴を確認するだけであれば Git リポジトリのデータから直接読み取ることができます。このツールは、ローカルの Git リポジトリから entire.io のチェックポイントデータを読み取り、ブラウザ上で閲覧できるようにします。
+## Screenshot
 
-## 機能
+![entireio-local viewer](docs/screen1.png)
 
-- ブランチ・コミット一覧の表示
-- AI セッションのメタデータ表示（トークン使用量、変更ファイル一覧など）
-- トランスクリプト（会話履歴）の閲覧
-- コミット差分（unified diff）の表示
-- 複数フォーマット対応（Claude Code JSONL、OpenCode JSON、Gemini JSON）
-- working tree に影響しない bare clone による安全な読み取り
+## Overview
 
-## 技術スタック
+The online version of entire.io requires GitHub integration, but if you only need to review AI session history, you can read it directly from Git repository data. This tool reads entire.io checkpoint data from a local Git repository and lets you browse it in your browser.
 
-- **バックエンド:** Go（外部依存なし）
-- **フロントエンド:** HTML / CSS / Vanilla JS（フレームワークなし）
-- Git CLI を利用してリポジトリデータを読み取り
+## Features
 
-## 使い方
+- Browse branches and commits
+- View AI session metadata (token usage, changed files, etc.)
+- Read transcripts (conversation history)
+- View commit diffs (unified diff)
+- Multi-format support (Claude Code JSONL, OpenCode JSON, Gemini JSON)
+- Safe read-only access via bare clone (does not affect working tree)
+
+## Tech Stack
+
+- **Backend:** Go (no external dependencies)
+- **Frontend:** HTML / CSS / Vanilla JS (no frameworks)
+- Reads repository data via Git CLI
+
+## Usage
 
 ```bash
 cd viewer
 go run .
 ```
 
-ブラウザで `http://localhost:8080` を開きます。
+Open `http://localhost:8080` in your browser.
 
-## ライセンス
+## License
 
 MIT
