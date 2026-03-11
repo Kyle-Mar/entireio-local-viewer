@@ -168,11 +168,13 @@ func (h *Handler) handleTranscript(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	// Determine agent hint from session metadata.
+	// Determine agent hint and transcript start offset from session metadata.
 	agentHint := ""
+	startOffset := 0
 	details, _ := h.checkpoint.GetSessionDetails(checkpointID, sessionIndex+1)
 	if len(details) > sessionIndex && details[sessionIndex].Metadata != nil {
 		agentHint = details[sessionIndex].Metadata.Agent
+		startOffset = details[sessionIndex].Metadata.CheckpointTranscriptStart
 	}
 
 	raw, err := h.checkpoint.GetTranscriptRaw(checkpointID, sessionIndex)
@@ -181,7 +183,7 @@ func (h *Handler) handleTranscript(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	msgs, err := transcript.ParseTranscript(raw, agentHint)
+	msgs, err := transcript.ParseTranscript(raw, agentHint, startOffset)
 	if err != nil {
 		log.Printf("transcript parse error for %s[%d]: %v", checkpointID, sessionIndex, err)
 		// Return raw content as a single message as fallback.

@@ -26,30 +26,42 @@ type Message struct {
 }
 
 // ParseTranscript auto-detects the agent format and normalizes to []Message.
-func ParseTranscript(raw []byte, agentHint string) ([]Message, error) {
+// startOffset is the raw message index from which to begin (used by
+// checkpoint_transcript_start to show only the relevant portion).
+func ParseTranscript(raw []byte, agentHint string, startOffset int) ([]Message, error) {
 	// Detect format: if starts with '{' it may be JSON (OpenCode/Gemini), else JSONL.
 	trimmed := bytes.TrimSpace(raw)
 	if len(trimmed) == 0 {
 		return nil, nil
 	}
 
+	var msgs []Message
+	var err error
+
 	switch agentHint {
 	case "opencode", "OpenCode":
-		return parseOpenCode(trimmed)
+		msgs, err = parseOpenCode(trimmed, startOffset)
 	case "gemini", "Gemini CLI":
-		return parseGemini(trimmed)
+		msgs, err = parseGemini(trimmed, startOffset)
 	default:
 		// Claude Code / unknown: try JSONL first.
 		if trimmed[0] == '{' && !isJSONL(trimmed) {
 			// Single JSON object — try OpenCode then Gemini.
-			msgs, err := parseOpenCode(trimmed)
+			msgs, err = parseOpenCode(trimmed, startOffset)
 			if err == nil && len(msgs) > 0 {
 				return msgs, nil
 			}
-			return parseGemini(trimmed)
+			msgs, err = parseGemini(trimmed, startOffset)
+		} else {
+			msgs, err = parseClaudeCode(trimmed, startOffset)
 		}
-		return parseClaudeCode(trimmed)
 	}
+
+	// If offset filtering produced empty results, retry without offset.
+	if err == nil && len(msgs) == 0 && startOffset > 0 {
+		return ParseTranscript(raw, agentHint, 0)
+	}
+	return msgs, err
 }
 
 // isJSONL returns true if the data looks like multiple JSON objects (one per line).
@@ -90,11 +102,12 @@ type claudeContentBlock struct {
 	Content json.RawMessage `json:"content,omitempty"`
 }
 
-func parseClaudeCode(data []byte) ([]Message, error) {
+func parseClaudeCode(data []byte, startOffset int) ([]Message, error) {
 	var msgs []Message
 	scanner := bufio.NewScanner(bytes.NewReader(data))
 	// Some transcripts can have very long lines (tool outputs).
 	scanner.Buffer(make([]byte, 10*1024*1024), 10*1024*1024)
+	rawIndex := 0
 	for scanner.Scan() {
 		line := strings.TrimSpace(scanner.Text())
 		if line == "" {
@@ -105,6 +118,10 @@ func parseClaudeCode(data []byte) ([]Message, error) {
 			continue
 		}
 		if entry.Type != "user" && entry.Type != "assistant" {
+			continue
+		}
+		rawIndex++
+		if rawIndex <= startOffset {
 			continue
 		}
 		var msg claudeMessage
@@ -218,13 +235,16 @@ type openCodePart struct {
 	Output   string          `json:"output,omitempty"`
 }
 
-func parseOpenCode(data []byte) ([]Message, error) {
+func parseOpenCode(data []byte, startOffset int) ([]Message, error) {
 	var session openCodeSession
 	if err := json.Unmarshal(data, &session); err != nil {
 		return nil, err
 	}
 	var msgs []Message
-	for _, m := range session.Messages {
+	for rawIndex, m := range session.Messages {
+		if rawIndex < startOffset {
+			continue
+		}
 		role := m.Info.Role
 		if role == "" {
 			role = RoleUser
@@ -279,13 +299,16 @@ type geminiMessage struct {
 	Content string `json:"content"`
 }
 
-func parseGemini(data []byte) ([]Message, error) {
+func parseGemini(data []byte, startOffset int) ([]Message, error) {
 	var t geminiTranscript
 	if err := json.Unmarshal(data, &t); err != nil {
 		return nil, err
 	}
 	var msgs []Message
-	for _, m := range t.Messages {
+	for rawIndex, m := range t.Messages {
+		if rawIndex < startOffset {
+			continue
+		}
 		role := RoleUser
 		if m.Type == "gemini" || m.Type == "assistant" || m.Type == "model" {
 			role = RoleAssistant

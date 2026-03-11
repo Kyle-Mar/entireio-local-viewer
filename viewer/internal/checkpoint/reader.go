@@ -44,12 +44,13 @@ type CheckpointSummary struct {
 // CommittedMetadata is stored at <id[:2]>/<id[2:]>/<n>/metadata.json.
 // Mirrors the Entire CLI checkpoint.CommittedMetadata (subset of fields we care about).
 type CommittedMetadata struct {
-	SessionID  string      `json:"session_id"`
-	Strategy   string      `json:"strategy"`
-	Branch     string      `json:"branch"`
-	Agent      string      `json:"agent,omitempty"`
-	Model      string      `json:"model,omitempty"`
-	TokenUsage *TokenUsage `json:"token_usage,omitempty"`
+	SessionID                string      `json:"session_id"`
+	Strategy                 string      `json:"strategy"`
+	Branch                   string      `json:"branch"`
+	Agent                    string      `json:"agent,omitempty"`
+	Model                    string      `json:"model,omitempty"`
+	TokenUsage               *TokenUsage `json:"token_usage,omitempty"`
+	CheckpointTranscriptStart int        `json:"checkpoint_transcript_start,omitempty"`
 }
 
 // SessionDetail holds all data for one session entry within a checkpoint.
