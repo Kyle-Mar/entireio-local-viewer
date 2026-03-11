@@ -56,3 +56,7 @@ Click to Expandが反応しないです。
 
 Uncaught TypeError: Cannot read properties of null (reading 'classList')
     at HTMLDivElement.<anonymous> (app.js:423:18)
+
+---
+
+Great! コミットして
