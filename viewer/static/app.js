@@ -396,65 +396,63 @@ function renderDiff(diffText) {
   const lines = diffText.split('\n');
 
   let fileBlock = null;
-  let hunkEl = null;
+  let fileBodyEl = null;
+  let hasVisibleLines = false;
 
-  const flushHunk = () => { hunkEl = null; };
   const flushFile = () => {
-    if (fileBlock) {
-      diffViewEl.appendChild(fileBlock);
-      fileBlock = null;
-      hunkEl = null;
-    }
+    if (fileBlock && hasVisibleLines) diffViewEl.appendChild(fileBlock);
+    fileBlock = null;
+    fileBodyEl = null;
+    hasVisibleLines = false;
+  };
+
+  const startFile = (label) => {
+    fileBlock = document.createElement('div');
+    fileBlock.className = 'diff-msg';
+
+    const role = document.createElement('div');
+    role.className = 'msg-role diff-file-label';
+    role.textContent = label;
+    fileBlock.appendChild(role);
+
+    fileBodyEl = document.createElement('div');
+    fileBodyEl.className = 'msg-body diff-msg-body collapsed';
+    fileBlock.appendChild(fileBodyEl);
+
+    const currentBodyEl = fileBodyEl;
+    currentBodyEl.addEventListener('click', () => {
+      currentBodyEl.classList.toggle('collapsed');
+    });
+  };
+
+  const appendLine = (className, text) => {
+    if (!fileBodyEl) return;
+    const lineEl = document.createElement('div');
+    lineEl.className = `diff-line ${className}`;
+    lineEl.textContent = text;
+    fileBodyEl.appendChild(lineEl);
+    hasVisibleLines = true;
   };
 
   lines.forEach(line => {
     if (line.startsWith('diff --git')) {
       flushFile();
-      fileBlock = document.createElement('div');
-      fileBlock.className = 'diff-file';
-      const header = document.createElement('div');
-      header.className = 'diff-file-header';
-      // Extract "a/foo b/foo" → just show the b/ path.
       const m = line.match(/diff --git a\/(.+?) b\/(.+)/);
-      header.textContent = m ? m[2] : line;
-      fileBlock.appendChild(header);
+      startFile(m ? m[2] : line);
       return;
     }
 
-    if (!fileBlock) return; // Skip pre-diff headers.
-
-    if (line.startsWith('--- ') || line.startsWith('+++ ') ||
-        line.startsWith('index ') || line.startsWith('new file') ||
-        line.startsWith('deleted file') || line.startsWith('Binary')) {
-      // File metadata — attach to last diff-file-header area, skip.
-      return;
-    }
+    if (!fileBlock || !fileBodyEl) return;
 
     if (line.startsWith('@@')) {
-      flushHunk();
-      hunkEl = document.createElement('div');
-      hunkEl.className = 'diff-hunk';
-      const hunkHeader = document.createElement('div');
-      hunkHeader.className = 'diff-line diff-line-hunk';
-      hunkHeader.textContent = line;
-      hunkEl.appendChild(hunkHeader);
-      fileBlock.appendChild(hunkEl);
-      return;
+      appendLine('diff-line-hunk', line);
+    } else if (line.startsWith('+') && !line.startsWith('+++ ')) {
+      appendLine('diff-line-add', line);
+    } else if (line.startsWith('-') && !line.startsWith('--- ')) {
+      appendLine('diff-line-del', line);
+    } else if (line.startsWith(' ')) {
+      appendLine('diff-line-ctx', line);
     }
-
-    if (!hunkEl) return;
-
-    const lineEl = document.createElement('div');
-    lineEl.className = 'diff-line';
-    if (line.startsWith('+')) {
-      lineEl.classList.add('diff-line-add');
-    } else if (line.startsWith('-')) {
-      lineEl.classList.add('diff-line-del');
-    } else {
-      lineEl.classList.add('diff-line-ctx');
-    }
-    lineEl.textContent = line;
-    hunkEl.appendChild(lineEl);
   });
 
   flushFile();
