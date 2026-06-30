@@ -1,0 +1,108 @@
+Add a button that filters out tool calls when looking at the transcript.
+
+---
+
+Add a dropdown menu that allows you to filter the various categories of transcript elements when looking at the transcript. i.e. User, Tool Call, Result, and Agent
+
+---
+
+<task-notification>
+<task-id>af92d60e2b71c6fc1</task-id>
+<tool-use-id>REDACTED</tool-use-id>
+<output-file>C:\Users\kcmos\AppData\Local\Temp\claude\C--entireio-local-viewer\0c8fc516-5f65-4364-8e71-419ff5a56b4f\tasks\af92d60e2b71c6fc1.output</output-file>
+<status>completed</status>
+<summary>Agent "Explore transcript rendering frontend code" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>Perfect! I have everything I need. Let me compile the findings report.
+
+---
+
+## Transcript Rendering Investigation Report
+
+### 1. **Transcript Rendering Files**
+**Primary file:** `C:\entireio-local-viewer\viewer\static\app.js` (lines 309–376)
+
+The `renderTranscript()` function (line 319) iterates over `data.messages` and calls `renderMessage()` for each message. The transcript container is `#transcript` (HTML line 50).
+
+### 2. **Message Type Categorization**
+Messages are categorized by the **`msg.role`** field with these exact string values:
+- `"user"` – User messages
+- `"assistant"` – Agent/AI messages  
+- `"tool"` – Tool calls and tool results
+- `"system"` – System messages
+- `"raw"` – Raw/debug messages
+
+Tool messages have additional fields:
+- `msg.tool_name` (string) – identifies specific tool or `"result"` for tool results
+- `msg.tool_input` (object or string) – the tool input
+- `msg.tool_result` (string) – the tool result  
+- `msg.is_collapsible` (boolean) – whether to show collapse button
+
+### 3. **DOM Structure &amp; CSS Classes**
+Each message renders as:
+```
+&lt;div class="msg {role}"&gt;          &lt;!-- role = user|assistant|tool|system|raw --&gt;
+  &lt;div class="msg-role {role}"&gt;Label&lt;/div&gt;
+  &lt;div class="msg-body"&gt;Content&lt;/div&gt;
+&lt;/div&gt;
+```
+
+CSS classes for filtering (in `style.css`):
+- `.msg` – all messages
+- `.msg.user`, `.msg.assistant`, `.msg.tool`, `.msg.system`, `.msg.raw` – role-specific
+- `.msg-body.collapsed` – collapsible expanded tool results  
+- `.tool-header` – tool name label within tool messages
+
+**Color scheme by role:**
+- User: `var(--green)` (#3fb950)
+- Agent: `var(--accent)` (#58a6ff, blue)
+- Tool: `var(--orange)` (#f0883e)
+- System/Raw: `var(--text-dim)` (#8b949e, gray)
+
+### 4. **Toolbar/Header Location**
+**File:** `C:\entireio-local-viewer\viewer\static\index.html` (lines 42–48)
+
+The transcript pane header contains:
+```html
+&lt;div class="pane-header"&gt;
+  &lt;div class="view-tabs"&gt;
+    &lt;button class="view-tab active" id="tab-transcript"&gt;Transcript&lt;/button&gt;
+    &lt;button class="view-tab" id="tab-diff"&gt;Diff&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="session-tabs" id="session-tabs"&gt;&lt;/div&gt;
+&lt;/div&gt;
+```
+
+**Where to add your filter:** Insert a new control (dropdown/select) inside `.pane-header` alongside `.view-tabs` and `.session-tabs`. The header uses flexbox with `justify-content: space-between` (line 293 CSS).
+
+### 5. **Existing Filter/Toggle Patterns**
+- **View tabs** (lines 44–47 HTML): Buttons with `.view-tab` / `.view-tab.active` classes. JS event handlers at lines 36–37.
+- **Session tabs** (rendered at line 289–307 JS): Dynamically created buttons with `.tab-btn` / `.tab-btn.active` classes. Same styling pattern.
+- **Collapse toggle**: Tool messages support click-to-expand at line 358–360; uses `.collapsed` class toggle.
+
+**Consistency pattern to follow:**
+- Button/select styling: `padding: 2px 10px`, `border-radius: var(--radius)`, `background: var(--bg-3)`, `border: 1px solid var(--border)`
+- Active state: `background: var(--accent-dim)`, `color: var(--accent)`, `border-color: var(--accent)`
+
+### 6. **CSS Structure &amp; Dark Theme**
+**File:** `C:\entireio-local-viewer\viewer\static\style.css`
+
+**Key variables** (lines 4–23):
+- `--bg`: #0d1117 (dark background)
+- `--bg-2`, `--bg-3`: lighter backgrounds
+- `--text`, `--text-dim`, `--text-bright`: text colors
+- `--accent`: #58a6ff (primary interactive color)
+- Role-specific colors: `--green`, `--orange`, `--red`, `--purple`
+
+**Naming conventions:**
+- State classes: `.active`, `.hover`, `.collapsed`
+- Role classes: `.user`, `.assistant`, `.tool`, `.system`, `.raw`
+- Component sections clearly marked with CSS comments (e.g., `/* ─── Transcript ─────────────────────────────────── */`)
+
+All elements use CSS variables, making dark mode consistent. Use existing color tokens rather than hardcoding hex values.</result>
+<usage><subagent_tokens>33045</subagent_tokens><tool_uses>4</tool_uses><duration_ms>19281</duration_ms></usage>
+</task-notification>
+
+---
+
+Please add a note for the user that informs them if their applied filter has filtered everything out.
