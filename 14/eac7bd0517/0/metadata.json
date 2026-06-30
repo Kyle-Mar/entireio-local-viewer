@@ -3,9 +3,9 @@
   "checkpoint_id": "14eac7bd0517",
   "session_id": "0c8fc516-5f65-4364-8e71-419ff5a56b4f",
   "strategy": "manual-commit",
-  "created_at": "2026-06-30T21:34:36.04088Z",
+  "created_at": "2026-06-30T21:36:33.5796359Z",
   "branch": "main",
-  "checkpoints_count": 3,
+  "checkpoints_count": 2,
   "save_step_count": 3,
   "files_touched": [
     "viewer/static/app.js",
@@ -14,13 +14,13 @@
   ],
   "agent": "Claude Code",
   "model": "",
-  "turn_id": "b3cc6b62964a",
+  "turn_id": "68d25890b1b0",
   "token_usage": {
-    "input_tokens": 8502,
-    "cache_creation_tokens": 235077,
-    "cache_read_tokens": 7817725,
-    "output_tokens": 36327,
-    "api_call_count": 79
+    "input_tokens": 8510,
+    "cache_creation_tokens": 236810,
+    "cache_read_tokens": 8380340,
+    "output_tokens": 37643,
+    "api_call_count": 83
   },
   "skill_events_version": 1,
   "skill_events": [
@@ -35,7 +35,7 @@
         "signal": "skill_tool_use",
         "confidence": "explicit"
       },
-      "turn_id": "b3cc6b62964a",
+      "turn_id": "68d25890b1b0",
       "transcript_anchor": {
         "unit": "line",
         "start": 74,
@@ -57,34 +57,21 @@
     }
   ],
   "session_metrics": {
-    "turn_count": 3
+    "turn_count": 5
   },
   "initial_attribution": {
-    "calculated_at": "2026-06-30T21:34:35.8398764Z",
+    "calculated_at": "2026-06-30T21:36:33.3924336Z",
     "agent_lines": 0,
-    "agent_removed": 1,
+    "agent_removed": 0,
     "human_added": 0,
     "human_modified": 1129,
     "human_removed": 0,
     "total_committed": 1129,
-    "total_lines_changed": 1130,
-    "agent_percentage": 0.08849557522123894,
+    "total_lines_changed": 1129,
+    "agent_percentage": 0,
     "metric_version": 2
   },
   "prompt_attributions": [
-    {
-      "checkpoint_number": 1,
-      "user_lines_added": 40,
-      "user_lines_removed": 1,
-      "agent_lines_added": 0,
-      "agent_lines_removed": 0,
-      "user_added_per_file": {
-        "CLAUDE.md": 40
-      },
-      "user_removed_per_file": {
-        "CLAUDE.md": 1
-      }
-    },
     {
       "checkpoint_number": 2,
       "user_lines_added": 40,
@@ -102,8 +89,8 @@
       "checkpoint_number": 3,
       "user_lines_added": 40,
       "user_lines_removed": 1,
-      "agent_lines_added": 1115,
-      "agent_lines_removed": 1027,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
       "user_added_per_file": {
         "CLAUDE.md": 40
       },
