@@ -45,7 +45,19 @@
           <button class="view-tab active" id="tab-transcript">Transcript</button>
           <button class="view-tab" id="tab-diff">Diff</button>
         </div>
-        <div class="session-tabs" id="session-tabs"></div>
+        <div class="pane-header-right">
+          <div class="session-tabs" id="session-tabs"></div>
+          <div class="filter-dropdown" id="filter-dropdown">
+            <button class="filter-btn" id="filter-btn" type="button">Filter ▾</button>
+            <div class="filter-menu" id="filter-menu">
+              <label><input type="checkbox" value="user" checked> User</label>
+              <label><input type="checkbox" value="agent" checked> Agent</label>
+              <label><input type="checkbox" value="tool-call" checked> Tool Call</label>
+              <label><input type="checkbox" value="result" checked> Result</label>
+              <label><input type="checkbox" value="other" checked> Other</label>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="transcript" id="transcript">
         <div class="empty-state">Select a session to view the transcript</div>

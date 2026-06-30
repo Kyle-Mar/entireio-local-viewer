@@ -19,6 +19,9 @@ const sessionTabsEl  = $('session-tabs');
 const repoPathEl     = $('repo-path');
 const tabTranscript  = $('tab-transcript');
 const tabDiff        = $('tab-diff');
+const filterDropdownEl = $('filter-dropdown');
+const filterBtnEl      = $('filter-btn');
+const filterMenuEl     = $('filter-menu');
 
 /* ─── API helpers ────────────────────────────────────────────────────────── */
 async function apiFetch(url) {
@@ -35,6 +38,16 @@ async function init() {
   // View tab switchers
   tabTranscript.addEventListener('click', () => switchView('transcript'));
   tabDiff.addEventListener('click', () => switchView('diff'));
+
+  // Transcript category filter dropdown
+  filterBtnEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    filterMenuEl.classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    if (!filterDropdownEl.contains(e.target)) filterMenuEl.classList.remove('open');
+  });
+  filterMenuEl.addEventListener('change', applyTranscriptFilter);
 
   try {
     const status = await apiFetch('/api/status');
@@ -330,11 +343,42 @@ function renderTranscript(data) {
     const el = renderMessage(msg);
     if (el) transcriptEl.appendChild(el);
   });
+
+  const note = document.createElement('div');
+  note.className = 'empty-state filter-empty-note hidden';
+  note.id = 'filter-empty-note';
+  note.textContent = 'All messages are hidden by the current filter.';
+  transcriptEl.appendChild(note);
+
+  applyTranscriptFilter();
+}
+
+function msgCategory(msg) {
+  if (msg.role === 'user') return 'user';
+  if (msg.role === 'assistant') return 'agent';
+  if (msg.role === 'tool') return msg.tool_name === 'result' ? 'result' : 'tool-call';
+  return 'other'; // system / raw
+}
+
+function applyTranscriptFilter() {
+  const checked = new Set(
+    Array.from(filterMenuEl.querySelectorAll('input[type=checkbox]:checked')).map(cb => cb.value)
+  );
+  let anyVisible = false;
+  transcriptEl.querySelectorAll('.msg').forEach(el => {
+    const visible = checked.has(el.dataset.category);
+    el.classList.toggle('hidden', !visible);
+    if (visible) anyVisible = true;
+  });
+
+  const note = $('filter-empty-note');
+  if (note) note.classList.toggle('hidden', anyVisible);
 }
 
 function renderMessage(msg) {
   const div = document.createElement('div');
   div.className = `msg ${msg.role}`;
+  div.dataset.category = msgCategory(msg);
 
   if (msg.role === 'tool') {
     const toolLabel = msg.tool_name === 'result' ? 'Tool Result' : `Tool: ${msg.tool_name}`;
